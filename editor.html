@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Undangan — UndangKita</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <div id="ad-editor" class="ad-banner" style="display:none; max-width:1280px;">
+    <span class="ad-tag">IKLAN</span> Ingin editor bebas iklan & semua tema terbuka? <a href="editor.html?plan=premium" style="color:var(--accent); font-weight:700;">Upgrade ke Premium</a>
+  </div>
+
+  <div class="editor-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h3 id="plan-title">Editor Undangan</h3>
+        <a href="index.html" style="font-size:0.82rem; color:var(--text-muted); text-decoration:none;">← Kembali</a>
+      </div>
+      
+      <div class="form-group">
+        <label>Judul Acara</label>
+        <input type="text" id="input-judul" value="The Wedding of Arjuna & Saraswati">
+      </div>
+      <div class="form-group">
+        <label>Tanggal & Waktu</label>
+        <input type="text" id="input-tanggal" value="Minggu, 20 Desember 2026 • 09.00 WIB">
+      </div>
+      <div class="form-group">
+        <label>Lokasi Acara</label>
+        <textarea id="input-lokasi" rows="2">Pendopo Taman Alun-Alun Kapuas, Pontianak</textarea>
+      </div>
+
+      <div id="premium-controls">
+        <div class="form-group">
+          <label>Tipografi / Font <span id="lock-font"></span></label>
+          <select id="input-font">
+            <option value="'Plus Jakarta Sans', sans-serif">Modern Clean Sans (Gratis)</option>
+            <option value="'Cormorant Garamond', Georgia, serif">Luxury Editorial Serif (Premium)</option>
+            <option value="Georgia, serif">Classic Elegant Serif (Premium)</option>
+            <option value="'Brush Script MT', cursive">Romantic Script (Premium)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Tema Latar Estetik <span id="lock-bg"></span></label>
+          <select id="input-bg">
+            <option value="#f4f4f5">Minimalist Stone (Gratis)</option>
+            <option value="linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%)">Rose Petal Blush (Premium)</option>
+            <option value="linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #f5f0e1 100%)">Champagne Gold (Premium)</option>
+            <option value="linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)">Botanical Sage (Premium)</option>
+            <option value="linear-gradient(135deg, #18181b 0%, #27272a 100%)">Midnight Luxury (Premium)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Ornamen & Elemen <span id="lock-el"></span></label>
+          <div class="sticker-grid">
+            <button type="button" class="sticker-btn" onclick="addSticker('💐')">💐</button>
+            <button type="button" class="sticker-btn" onclick="addSticker('💍')">💍</button>
+            <button type="button" class="sticker-btn" onclick="addSticker('✨')">✨</button>
+            <button type="button" class="sticker-btn" onclick="addSticker('🕊️')">🕊️</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-save" class="btn btn-primary" style="margin-top:0.75rem;">Simpan & Buat Link</button>
+    </aside>
+
+    <main id="preview-bg" class="preview-area" style="background: #f4f4f5;">
+      <div class="preview-card" id="preview-card">
+        <div class="preview-eyebrow">You Are Invited</div>
+        <div id="preview-stickers"></div>
+        <h2 id="prev-judul" style="font-size: 2.2rem; line-height: 1.2; margin: 0.75rem 0;"></h2>
+        <div class="preview-divider"></div>
+        <p id="prev-tanggal" style="font-weight: 600; font-size: 0.95rem;"></p>
+        <p id="prev-lokasi" style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;"></p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Pembayaran QRIS -->
+  <div id="qris-modal" class="modal">
+    <div class="modal-content">
+      <h3 style="font-size: 1.9rem;">Pembayaran QRIS</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top: 0.3rem;">Scan kode di bawah sebesar <strong>Rp 25.000</strong> untuk mengaktifkan paket tanpa iklan.</p>
+      <div class="qris-frame">
+        <img id="qris-img" src="" alt="QRIS">
+      </div>
+      <div>
+        <span class="order-chip">ID: <span id="order-id-text"></span></span>
+      </div>
+      <button id="btn-confirm-paid" class="btn btn-accent">Saya Sudah Bayar • Lihat Undangan</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

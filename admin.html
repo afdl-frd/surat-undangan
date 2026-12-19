@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — UndangKita</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">Undang<span>Kita.</span></a>
+    <a href="index.html" class="btn btn-outline btn-sm">← Ke Beranda</a>
+  </nav>
+
+  <main class="container">
+    <header class="admin-header">
+      <div>
+        <h1>Panel Admin</h1>
+        <p style="color:var(--text-muted); font-size:0.95rem;">Kelola pesanan undangan & verifikasi pembayaran QRIS secara langsung.</p>
+      </div>
+    </header>
+
+    <div class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Pesanan</th>
+              <th>Nama Acara</th>
+              <th>Paket</th>
+              <th>Status</th>
+              <th>Waktu Dibuat</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <tr><td colspan="6" style="text-align:center; padding: 2rem; color:var(--text-muted);">Memuat data dari Google Sheets...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

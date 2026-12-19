@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body id="view-body" class="inv-body">
+  <!-- Cover Buka Undangan -->
+  <section id="inv-cover" class="inv-cover">
+    <div class="inv-cover-inner">
+      <p class="inv-kicker">THE WEDDING OF</p>
+      <h1 id="cover-names" class="inv-cover-title">Memuat...</h1>
+      <p id="cover-date" class="inv-cover-date"></p>
+      <p id="cover-guest" class="inv-guest">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <button id="btn-open-inv" class="btn btn-accent btn-sm" style="margin-top:1.25rem;">Buka Undangan</button>
+    </div>
+  </section>
+
+  <!-- Konten Undangan Utama -->
+  <main id="inv-main" class="inv-main" style="display:none;">
+    <div id="ad-top" class="ad-banner" style="display:none;">
+      <span class="ad-tag">IKLAN</span> Buat undangan digitalmu gratis di <strong>UndangKita.</strong>
+    </div>
+
+    <p id="loading-text" class="inv-loading">Memuat undangan...</p>
+
+    <article id="view-content" style="display:none;">
+      <!-- Hero & Monogram -->
+      <section class="inv-section inv-hero">
+        <p class="inv-kicker">THE WEDDING OF</p>
+        <h1 id="view-judul" class="inv-hero-title"></h1>
+        <p id="view-tanggal-hero" class="inv-sub"></p>
+        <div id="view-stickers" class="inv-stickers"></div>
+        <div id="view-monogram" class="inv-monogram"></div>
+      </section>
+
+      <!-- Quote / Ayat -->
+      <section class="inv-section inv-card">
+        <p class="inv-arabic">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً</p>
+        <p class="inv-quote">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup agar kamu merasa tenteram dan dijadikan-Nya kasih sayang di antara kamu.”</p>
+        <span class="inv-ref">QS. Ar-Rum: 21</span>
+      </section>
+
+      <!-- Mempelai -->
+      <section class="inv-section inv-card">
+        <h2 class="inv-heading">Mempelai</h2>
+        <div class="couple-grid">
+          <div class="couple-box">
+            <h3 id="view-bride-name">Mempelai Wanita</h3>
+            <p id="view-bride-parents" class="inv-muted"></p>
+          </div>
+          <div class="couple-amp">&amp;</div>
+          <div class="couple-box">
+            <h3 id="view-groom-name">Mempelai Pria</h3>
+            <p id="view-groom-parents" class="inv-muted"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save The Date Countdown -->
+      <section class="inv-section inv-card">
+        <p class="inv-kicker">SAVE THE DATE</p>
+        <div class="countdown-grid" id="countdown">
+          <div><strong id="cd-days">0</strong><span>Hari</span></div>
+          <div><strong id="cd-hours">0</strong><span>Jam</span></div>
+          <div><strong id="cd-mins">0</strong><span>Menit</span></div>
+          <div><strong id="cd-secs">0</strong><span>Detik</span></div>
+        </div>
+      </section>
+
+      <!-- Acara: Akad & Resepsi -->
+      <section class="inv-section inv-card">
+        <h2 class="inv-heading">Acara</h2>
+        <div class="event-grid">
+          <div class="event-box">
+            <h3>Akad Nikah</h3>
+            <p id="view-tanggal" class="inv-strong"></p>
+            <p id="view-akad-time" class="inv-muted"></p>
+            <p id="view-lokasi" class="inv-muted"></p>
+            <div class="event-actions">
+              <a id="link-map-akad" href="#" target="_blank" class="btn btn-outline btn-sm">Navigasi Map</a>
+              <button type="button" id="btn-ics-akad" class="btn btn-primary btn-sm">Simpan Tanggal</button>
+            </div>
+          </div>
+          <div class="event-box">
+            <h3>Resepsi</h3>
+            <p id="view-resepsi-date" class="inv-strong"></p>
+            <p id="view-resepsi-time" class="inv-muted"></p>
+            <p id="view-lokasi-resepsi" class="inv-muted"></p>
+            <div class="event-actions">
+              <a id="link-map-resepsi" href="#" target="_blank" class="btn btn-outline btn-sm">Navigasi Map</a>
+              <button type="button" id="btn-ics-resepsi" class="btn btn-primary btn-sm">Simpan Tanggal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kisah Cinta -->
+      <section id="section-story" class="inv-section inv-card" style="display:none;">
+        <h2 class="inv-heading">Kisah Cinta</h2>
+        <div id="view-story-list" class="story-list"></div>
+      </section>
+
+      <!-- Galeri -->
+      <section id="section-gallery" class="inv-section inv-card" style="display:none;">
+        <h2 class="inv-heading">Galeri</h2>
+        <div id="view-gallery-grid" class="gallery-grid"></div>
+      </section>
+
+      <!-- Kado Cashless & QRIS -->
+      <section id="section-gift" class="inv-section inv-card" style="display:none;">
+        <h2 class="inv-heading">Kado</h2>
+        <p class="inv-muted" style="margin-bottom:1rem;">Doa restu Anda merupakan karunia terindah. Bila berkenan mengirim tanda kasih:</p>
+        <div id="view-gifts" class="gift-grid"></div>
+      </section>
+
+      <!-- Ucapan & Doa -->
+      <section class="inv-section inv-card">
+        <h2 class="inv-heading">Ucapan &amp; Doa</h2>
+        <form id="wish-form" class="wish-form">
+          <input type="text" id="wish-name" placeholder="Nama Anda" required>
+          <textarea id="wish-msg" rows="3" placeholder="Tulis ucapan & doa terbaik..." required></textarea>
+          <button type="submit" class="btn btn-accent btn-sm">Kirim Ucapan</button>
+        </form>
+        <div id="wish-list" class="wish-list"></div>
+      </section>
+
+      <!-- Penutup -->
+      <section class="inv-section inv-hero">
+        <h2 class="inv-heading">Terima Kasih</h2>
+        <p class="inv-muted">Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <p id="view-closing-names" class="inv-closing"></p>
+      </section>
+    </article>
+
+    <div id="ad-bottom" class="ad-banner" style="display:none;">
+      <span class="ad-tag">IKLAN</span> Ingin undangan tanpa iklan? <a href="index.html" style="color:var(--accent); font-weight:700;">Coba Premium</a>
+    </div>
+  </main>
+
+  <!-- Tombol Musik Floating -->
+  <button id="btn-music" class="music-fab" type="button" title="Putar/Jeda Musik">♪</button>
+  <audio id="bg-audio" loop></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/viewer.js"></script>
+</body>
+</html>
